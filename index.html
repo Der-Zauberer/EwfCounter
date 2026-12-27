@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link href="resources/style.css" rel="stylesheet">
+        <link href="https://elbenwald-festival.de/cdn/shop/files/ewf-favicon.png?crop=center&height=64&width=64" rel="icon">
+        <title>Elbenwaldfestival Counter</title>
+    </head>
+    <body class="counter">
+
+        <main>
+            <div class="center-container">
+                <div class="day-counter"><span id="day-counter">XXX</span> Tage</div>
+                <div class="general-counter"><span id="general-counter-month">XX</span> Monate, <span id="general-counter-day">XX</span> Tage</div>
+                <div class="event-info">
+                    <div>Elbenwaldfestival 2027</div>
+                    <div>6. - 8. August</div>
+                    <div>Spreeauenpark Cottbus</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <span>Diese Seite ist fanmade und steht nicht in Verbindung mit der Elbenwald Festival GmbH</span>
+            <ul>
+                <li><a href="impressum/">Impressum</a></li>
+                <li><a href="datenschutz/">Datenschutzerklärung</a></li>
+            </ul>
+        </footer>
+
+    </body>
+</html>
+
+<script>
+
+const dayCounter = document.querySelector('#day-counter')
+const generalMonthCounter = document.querySelector('#general-counter-month')
+const generalDayCounter = document.querySelector('#general-counter-day')
+
+function calculateDate() {
+    const date = new Date(2027, 7, 6)
+    const now = new Date()
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+    const millisecondsPerDay = 1000 * 60 * 60 * 24
+
+    if (today > date) {
+        return {
+            day: 0,
+            generalMonath: 0,
+            generalDay: 0
+        }
+    }
+
+    let remainingMonths = (date.getFullYear() - today.getFullYear()) * 12
+        + date.getMonth() - today.getMonth()
+
+    let monthDate = new Date(today)
+    monthDate.setMonth(today.getMonth() + remainingMonths)
+
+    if (monthDate > date) {
+        remainingMonths--
+        monthDate = new Date(today)
+        monthDate.setMonth(today.getMonth() + remainingMonths)
+    }
+
+    return {
+        day: Math.ceil((date - today) / millisecondsPerDay),
+        generalMonath: remainingMonths,
+        generalDay: Math.floor((date - monthDate) / millisecondsPerDay)
+    }
+}
+
+function renderDate(calculateDate) {
+    dayCounter.innerText = calculateDate.day
+    generalMonthCounter.innerText = calculateDate.generalMonath
+    generalDayCounter.innerText = calculateDate.generalDay
+}
+
+renderDate(calculateDate())
+
+</script>

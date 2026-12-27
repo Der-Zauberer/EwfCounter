@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link href="../resources/style.css" rel="stylesheet">
+        <link href="https://elbenwald-festival.de/cdn/shop/files/ewf-favicon.png?crop=center&height=64&width=64" rel="icon">
+        <title>Elbenwaldfestival Counter</title>
+    </head>
+    <body>
+
+        <main class="article">
+
+            <a href="../">Zurück zur Hauptseite</a>
+
+            <h1>Impressum</h1>
+
+            <h2>Angaben gemäß §5 TMG</h2>
+            <p>
+                André Sommer<br>
+                Primelweg 13<br>
+                78224 Singen (Hohentwiel)<br>
+                Deutschland
+            </p>
+            <span id="email"></span>
+            <button onclick="revealEmailAdress(this)">Email anzeigen</button>
+
+            <script>
+                function revealEmailAdress(element) {
+                    element.setAttribute('hidden', 'true');
+                    const email = document.querySelector('#email');
+                    email.innerText = decodeURIComponent(escape(window.atob('YW5kLnNvbTI4MkBnbWFpbC5jb20=')));
+                }
+            </script>
+
+            <p>Diese Seite ist fanmade und steht nicht in Verbindung mit der Elbenwald Festival GmbH</p>
+
+            <h2>Geltungsbereich des Impressums</h2>
+            <p>Das Impressum gilt für folgende Seiten:</p>
+
+            <ul>
+                <li>Elbenwaldfestival Counter <a href="https://ewf.derzauberer.eu">ewf.derzauberer.eu</a></li>
+            </ul>
+
+            <h2>Haftung für Inhalte</h2>
+            <p>Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.</p>
+            <p>Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+            
+            <h2>Urheberrecht</h2>
+            <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.</p>
+            <p>Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
+
+        </main>
+
+        <footer>
+            <span>Diese Seite ist fanmade und steht nicht in Verbindung mit der Elbenwald Festival GmbH</span>
+            <ul>
+                <li><a href="../impressum/">Impressum</a></li>
+                <li><a href="../datenschutz/">Datenschutzerklärung</a></li>
+            </ul>
+        </footer>
+
+    </body>
+</html>
