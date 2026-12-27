@@ -12,8 +12,8 @@
 
         <main>
             <div class="center-container">
-                <div class="day-counter"><span id="day-counter">XXX</span> Tage</div>
-                <div class="general-counter"><span id="general-counter-month">XX</span> Monate, <span id="general-counter-day">XX</span> Tage</div>
+                <div class="day-counter" id="day-counter">XXX Tage</div>
+                <div class="general-counter" id="general-counter">XX Monate, XX Tage</div>
                 <div class="event-info">
                     <div>Elbenwaldfestival 2027</div>
                     <div>6. - 8. August</div>
@@ -36,8 +36,7 @@
 <script>
 
 const dayCounter = document.querySelector('#day-counter')
-const generalMonthCounter = document.querySelector('#general-counter-month')
-const generalDayCounter = document.querySelector('#general-counter-day')
+const generalCounter = document.querySelector('#general-counter')
 
 function calculateDate() {
     const date = new Date(2027, 7, 6)
@@ -48,7 +47,7 @@ function calculateDate() {
     if (today > date) {
         return {
             day: 0,
-            generalMonath: 0,
+            generalMonth: 0,
             generalDay: 0
         }
     }
@@ -67,15 +66,14 @@ function calculateDate() {
 
     return {
         day: Math.ceil((date - today) / millisecondsPerDay),
-        generalMonath: remainingMonths,
+        generalMonth: remainingMonths,
         generalDay: Math.floor((date - monthDate) / millisecondsPerDay)
     }
 }
 
 function renderDate(calculateDate) {
-    dayCounter.innerText = calculateDate.day
-    generalMonthCounter.innerText = calculateDate.generalMonath
-    generalDayCounter.innerText = calculateDate.generalDay
+    dayCounter.innerText = `${calculateDate.day} ${calculateDate.day == 1 ? 'Tag' : 'Tage'}`
+    generalCounter.innerText = `${calculateDate.generalMonth} ${calculateDate.generalMonth == 1 ? 'Woche' : 'Wochen'}, ${calculateDate.generalDay} ${calculateDate.generalDay == 1 ? 'Tag' : 'Tage'}`
 }
 
 renderDate(calculateDate())
