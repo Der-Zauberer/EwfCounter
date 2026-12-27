@@ -73,7 +73,7 @@ function calculateDate() {
 
 function renderDate(calculateDate) {
     dayCounter.innerText = `${calculateDate.day} ${calculateDate.day == 1 ? 'Tag' : 'Tage'}`
-    generalCounter.innerText = `${calculateDate.generalMonth} ${calculateDate.generalMonth == 1 ? 'Woche' : 'Wochen'}, ${calculateDate.generalDay} ${calculateDate.generalDay == 1 ? 'Tag' : 'Tage'}`
+    generalCounter.innerText = `${calculateDate.generalMonth} ${calculateDate.generalMonth == 1 ? 'Monat' : 'Monate'}, ${calculateDate.generalDay} ${calculateDate.generalDay == 1 ? 'Tag' : 'Tage'}`
 }
 
 renderDate(calculateDate())
